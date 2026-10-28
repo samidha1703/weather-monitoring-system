@@ -556,12 +556,18 @@ class WeatherApp:
                 )
         elif page == "forecast":
             cities = self._parse_cities()
+            if not cities:
+                selected = self._selected_city()
+                if selected:
+                    cities = [selected]
             if cities:
                 self._start_background_task(
                     "Loading the seven-day outlook",
                     lambda: self._load_forecasts(cities),
                     self._show_forecasts,
                 )
+            else:
+                self._show_notice("Select or enter a city to view forecast.")
         elif page == "compare":
             self._start_background_task(
                 "Comparing latest saved city readings",
